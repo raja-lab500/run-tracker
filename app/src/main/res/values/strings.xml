@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Run Tracker</string>
+    <string name="channel_run_name">Live run</string>
+    <string name="channel_run_desc">Shows your run while it is being tracked</string>
+    <string name="channel_alarm_name">Alarms</string>
+    <string name="channel_alarm_desc">Alarm ringing</string>
+    <string name="channel_timer_name">Timers</string>
+    <string name="channel_timer_desc">Countdown and interval timer alerts</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_stop">Finish</string>
+    <string name="alarm_snooze">Snooze</string>
+    <string name="alarm_dismiss">Dismiss</string>
+    <string name="run_starting">Getting your GPS signal</string>
+    <string name="run_error_permission">Location permission is needed to track a run</string>
+    <string name="run_error_gps">GPS is turned off. Turn on location to track your run.</string>
+    <string name="run_auto_paused">Auto-paused, you have stopped moving</string>
+    <string name="run_paused">Run paused</string>
+    <string name="run_notif_text">%1$s  |  %2$s</string>
+    <string name="split_announce">Kilometre %1$d, %2$s</string>
+    <string name="alarm_default_label">Alarm</string>
+    <string name="alarm_ringing">Alarm is ringing</string>
+    <string name="timer_done">Time is up</string>
+    <string name="run_discarded">Run discarded</string>
+</resources>

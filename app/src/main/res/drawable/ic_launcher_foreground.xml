@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft glow under the route -->
+    <path
+        android:pathData="M30,74 C40,74 42,60 52,56 S66,44 76,34"
+        android:strokeColor="#4D3DDC84"
+        android:strokeWidth="14"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Route line -->
+    <path
+        android:pathData="M30,74 C40,74 42,60 52,56 S66,44 76,34"
+        android:strokeColor="#FF3DDC84"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Start marker -->
+    <path
+        android:fillColor="#FFF2F4F5"
+        android:pathData="M30,74 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+    <!-- Finish marker -->
+    <path
+        android:fillColor="#FF3DDC84"
+        android:pathData="M76,34 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#FF0E1012"
+        android:pathData="M76,34 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+</vector>
