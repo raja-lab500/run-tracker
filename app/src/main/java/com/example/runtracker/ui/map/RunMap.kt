@@ -3,11 +3,9 @@ package com.example.runtracker.ui.map
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -56,17 +54,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Set to true to try the MapLibre vector map first. It stays off by default, so the built-in
- * tile map (no native libraries) is what people see. If MapLibre fails, the tile map is used anyway.
- */
-const val PREFER_MAPLIBRE = false
-
 /** Credit line shown on the built-in map. */
 const val MAP_ATTRIBUTION = TILE_ATTRIBUTION
 
 /** Sent with every tile request, as the tile servers ask. */
-const val MAP_USER_AGENT = "RunTrackerApp/1.4.0 (Android; contact: arpit.runtracker@example.com)"
+const val MAP_USER_AGENT = "RunTrackerApp/1.5.0 (Android; contact: arpit.runtracker@example.com)"
 
 /** Turns saved route points into map points. */
 fun List<RoutePoint>.toGeo(): List<MapPoint> = map { MapPoint(it.lat, it.lon) }
@@ -83,15 +75,28 @@ data class OfflinePlan(
 )
 
 /**
- * Shared by the Run screen and the Run detail screen. Holds the built-in map camera, the
- * optional MapLibre view, and the map style the offline save should use.
+ * Shared by the Run screen and the Run detail screen. Holds the built-in map camera
+ * and the map style the offline save should use.
  */
 class RunMapHandle {
     internal val tiles = TileMapState()
-    internal val maplibre = MapLibreHandle()
 
     /** The tile source the map is currently drawing. Offline saves use the same one. */
     internal var source: TileSourceSpec = TileSources.ESRI_DARK
+
+    /** Zooms in one step around the center of the map view. */
+    fun zoomIn() {
+        if (tiles.viewW > 0 && tiles.viewH > 0) {
+            tiles.zoomAt(tiles.viewW / 2.0, tiles.viewH / 2.0, 2.0)
+        }
+    }
+
+    /** Zooms out one step around the center of the map view. */
+    fun zoomOut() {
+        if (tiles.viewW > 0 && tiles.viewH > 0) {
+            tiles.zoomAt(tiles.viewW / 2.0, tiles.viewH / 2.0, 0.5)
+        }
+    }
 
     /** The area on screen, or null before the map has a size. */
     fun planOfflineArea(): OfflinePlan? {
@@ -113,14 +118,12 @@ class RunMapHandle {
         return started
     }
 
-    fun release() {
-        maplibre.release()
-    }
+    fun release() = Unit
 }
 
 /**
- * The map on the Run screen and the Run detail screen. Uses the built-in tile map unless
- * [PREFER_MAPLIBRE] is set. If the vector map fails, the built-in map is shown with a note.
+ * Pure Jetpack Compose raster tile map used on the Run and Run detail screens.
+ * Requires no native libraries or API keys.
  */
 @Composable
 fun RunMap(
@@ -148,71 +151,31 @@ fun RunMap(
     onLongPress: (MapPoint) -> Unit = {},
 ) {
     handle.tiles.onPan = onUserPan
-    handle.maplibre.onPan = onUserPan
     handle.source = style.chain.first()
 
-    val tileMap: @Composable (Modifier) -> Unit = { m ->
-        TileRunMap(
-            route = route,
-            current = current,
-            accuracyM = accuracyM,
-            finished = finished,
-            follow = follow,
-            style = style,
-            accent = accent,
-            fitRoute = fitRoute,
-            state = handle.tiles,
-            modifier = m,
-            routes = routes,
-            selectedRoute = selectedRoute,
-            routeLabels = routeLabels,
-            stops = stops,
-            dashed = dashed,
-            destination = destination,
-            insetTop = insetTop,
-            insetBottom = insetBottom,
-            onSelectRoute = onSelectRoute,
-            onTapMap = onTapMap,
-            onLongPress = onLongPress,
-        )
-    }
-
-    if (!PREFER_MAPLIBRE) {
-        tileMap(modifier)
-        return
-    }
-
-    var failed by remember { mutableStateOf(false) }
-    if (failed) {
-        Box(modifier = modifier) {
-            tileMap(Modifier.fillMaxSize())
-            Text(
-                text = "Map unavailable, showing the built-in map instead",
-                style = MaterialTheme.typography.labelSmall,
-                color = RtColors.TextPrimary,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(10.dp)
-                    .background(RtColors.Card.copy(alpha = 0.9f), RoundedCornerShape(6.dp))
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            )
-        }
-    } else {
-        MapLibreRunMap(
-            route = route,
-            current = current,
-            accuracyM = accuracyM,
-            finished = finished,
-            follow = follow,
-            darkMap = style.dark,
-            accent = accent,
-            fitRoute = fitRoute,
-            handle = handle.maplibre,
-            modifier = modifier,
-            onUserPan = onUserPan,
-            onFailed = { failed = true },
-        )
-    }
+    TileRunMap(
+        route = route,
+        current = current,
+        accuracyM = accuracyM,
+        finished = finished,
+        follow = follow,
+        style = style,
+        accent = accent,
+        fitRoute = fitRoute,
+        state = handle.tiles,
+        modifier = modifier,
+        routes = routes,
+        selectedRoute = selectedRoute,
+        routeLabels = routeLabels,
+        stops = stops,
+        dashed = dashed,
+        destination = destination,
+        insetTop = insetTop,
+        insetBottom = insetBottom,
+        onSelectRoute = onSelectRoute,
+        onTapMap = onTapMap,
+        onLongPress = onLongPress,
+    )
 }
 
 /** The "Offline maps" button, which opens the save and saved-areas dialog. */

@@ -623,15 +623,5 @@ fun TileRunMap(
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             )
         }
-        Text(
-            text = style.attribution,
-            style = MaterialTheme.typography.labelSmall,
-            color = com.example.runtracker.ui.theme.RtColors.TextMuted,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp + insetBottom)
-                .background(com.example.runtracker.ui.theme.RtColors.Background.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
-                .padding(horizontal = 4.dp, vertical = 2.dp),
-        )
     }
 }

@@ -17,8 +17,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LocationOff
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -269,7 +273,7 @@ fun RunScreen(vm: AppVm, onOpenRun: (Long) -> Unit) {
             .background(RtColors.Background)
             .verticalScroll(rememberScrollState()),
     ) {
-        Box(modifier = Modifier.fillMaxWidth().height(if (planned != null) 560.dp else 440.dp)) {
+        Box(modifier = Modifier.fillMaxWidth().height(if (planned != null) 640.dp else 440.dp)) {
             RunMap(
                 route = route.toGeo(),
                 current = fixPt ?: stats?.livePosition?.let { MapPoint(it.first, it.second) },
@@ -328,11 +332,29 @@ fun RunScreen(vm: AppVm, onOpenRun: (Long) -> Unit) {
                 DirectionsCard(fix = fixPt)
             }
             val buttonsLift = if (planned != null) sheetHeight + SHEET_LIFT + 8.dp else 52.dp
-            Row(
+            Column(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(end = 16.dp, bottom = buttonsLift),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                SmallFloatingActionButton(
+                    onClick = { handle.zoomIn() },
+                    shape = CircleShape,
+                    containerColor = RtColors.Card.copy(alpha = 0.92f),
+                    contentColor = RtColors.TextPrimary,
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = "Zoom in")
+                }
+                SmallFloatingActionButton(
+                    onClick = { handle.zoomOut() },
+                    shape = CircleShape,
+                    containerColor = RtColors.Card.copy(alpha = 0.92f),
+                    contentColor = RtColors.TextPrimary,
+                ) {
+                    Icon(Icons.Filled.Remove, contentDescription = "Zoom out")
+                }
                 OfflineSaveButton(handle = handle, onStatus = { mapStatus = it })
             }
             MapStyleButton(

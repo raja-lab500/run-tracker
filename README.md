@@ -71,8 +71,3 @@ Unit tests:
 - The live tile servers were not reached during this build, so the map and the GPS pin have not been seen on a device.
 - Debug build only. Not signed for the Play Store.
 - Voice coaching uses the phone's text-to-speech and depends on the voice installed on the phone.
-
-
-## Download
-
-Debug APK (v1.4.0): https://drive.google.com/file/d/1vAqGFzFWj1y-yijaxZ5w_dW0frBuvCGm/view?usp=drivesdk

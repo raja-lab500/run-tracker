@@ -207,6 +207,12 @@ fun SettingsScreen(vm: AppVm, onBack: () -> Unit) {
                 current = s.style,
                 onPick = { v -> vm.updateSettings { it.copy(mapStyle = v.id) } },
             )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = s.style.attribution,
+                color = RtColors.TextMuted,
+                style = MaterialTheme.typography.labelSmall,
+            )
         }
 
         SectionLabel("Accent colour", Modifier.padding(top = 20.dp, bottom = 8.dp))
