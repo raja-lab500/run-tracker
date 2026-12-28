@@ -35,9 +35,10 @@ Run Tracker records your runs with GPS, shows them on a dark live map, and keeps
 
 ## Download
 
-Debug APK, version 1.5.0 (version code 10), for sideloading:
+Debug APKs for sideloading:
 
-https://drive.google.com/file/d/1nCqABVbWulEOz5vRFwOEcFf1-utzoeeM/view?usp=drivesdk
+- Version 1.5.1 (latest build): https://drive.google.com/file/d/1Lnv8Y3saWmxPv8kUKjqrWAwbLN4U0A8b/view?usp=drivesdk
+- Version 1.5.0 (version code 10, matches the source in this repository): https://drive.google.com/file/d/1nCqABVbWulEOz5vRFwOEcFf1-utzoeeM/view?usp=drivesdk
 
 To install, open the file on your Android phone and allow installs from the app you opened it with when Android asks. This is a debug build that is not signed for the Play Store.
 
