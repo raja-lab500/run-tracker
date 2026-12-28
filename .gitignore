@@ -1,6 +1,30 @@
+# Build outputs
 build/
-.gradle/
-local.properties
-*.iml
-.idea/
 app/build/
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local configuration and signing (never commit these)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+gradle-app.setting
+
+# IDE and editor
+.idea/
+*.iml
+.kotlin/
+.vscode/
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
