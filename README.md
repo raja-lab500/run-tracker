@@ -35,6 +35,8 @@ Run Tracker records your runs with GPS, shows them on a dark live map, and keeps
 
 ## Download
 
+Download the latest debug APK: [apk/run-tracker-v1.5.0-debug.apk](https://github.com/raja-lab500/run-tracker/raw/main/apk/run-tracker-v1.5.0-debug.apk). It is a debug build, so to sideload it, allow installs from unknown sources on your phone when Android asks.
+
 Debug APKs for sideloading:
 
 - Version 1.5.1 (latest build): https://drive.google.com/file/d/1Lnv8Y3saWmxPv8kUKjqrWAwbLN4U0A8b/view?usp=drivesdk
